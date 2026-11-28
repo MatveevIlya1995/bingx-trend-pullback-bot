@@ -5,15 +5,15 @@
   "open_trades": [],
   "open_dry_run_trades": [
     {
-      "trade_id": "6f8ee5a75603",
-      "entry_time_utc": "2026-11-28T00:01:08.347892+00:00",
+      "trade_id": "02d584cd66b8",
+      "entry_time_utc": "2026-11-28T18:01:08.558322+00:00",
       "mode": "DRY_RUN",
       "symbol": "XMR/USDT:USDT",
       "side": "SELL",
       "position_side": "SHORT",
       "qty": 0.036433,
       "entry_price": 408.42,
-      "stop_loss": 408.42,
+      "stop_loss": 492.48844,
       "take_profit": null,
       "trail_distance": 84.06843968108736,
       "entry_candle_ts": "2026-11-27T00:00:00",
@@ -31,19 +31,14 @@
           "qty": 0.012144319602849502
         }
       ],
-      "structure_from_ts": "2026-11-28T01:00:00",
-      "bos_count": 1,
-      "ref_swing": {
-        "ts": "2026-11-28T11:00:00",
-        "price": 423.92,
-        "broken": true
-      },
-      "last_structure_ts": "2026-11-28T16:00:00",
+      "structure_from_ts": "2026-11-28T19:00:00",
+      "bos_count": 0,
+      "ref_swing": null,
+      "last_structure_ts": null,
       "initial_qty": 0.036433,
       "initial_stop": 492.48844,
       "risk_per_unit": 84.06844000000001,
-      "best_price": 408.42,
-      "under_water_exit": "True"
+      "best_price": 408.42
     }
   ],
   "dry_run_signaled": {},
