@@ -160,3 +160,42 @@ def test_dry_run_trades_a_trend_end_to_end(env, monkeypatch):
     # One position per symbol at any time.
     state = json.load(open(env / "state.json"))
     assert len(state.get("open_dry_run_trades", [])) <= 1
+
+
+def test_same_breakout_is_traded_only_once(env, monkeypatch):
+    # XMR 2026-11-28: the trade exited and the bot re-entered a minute later
+    # on the identical daily breakout. After an exit it must wait for the
+    # next daily close beyond the channel.
+    rng = np.random.default_rng(3)
+    path = np.r_[100 + rng.normal(0, 1, 90), np.linspace(100, 180, 70)]
+    n = len(path)
+    start = (pd.Timestamp.now(tz="UTC").tz_localize(None).normalize() - pd.Timedelta(days=n + 1))
+    ex = _FakeEx({"SOL/USDT:USDT": _df(path, start=start)})
+    for k, v in {"SYMBOLS": "SOL/USDT:USDT", "BINGX_API_KEY": "k", "BINGX_API_SECRET": "s",
+                 "DRY_RUN": "true", "EXIT_PLAN": "channel"}.items():
+        monkeypatch.setenv(k, v)
+
+    def client(cfg):
+        c = exchange_client.ExchangeClient.__new__(exchange_client.ExchangeClient)
+        c.cfg, c.exchange = cfg, ex
+        return c
+
+    monkeypatch.setattr(bot, "ExchangeClient", client)
+
+    def entries():
+        return [r for r in csv.DictReader(open(env / "trades.csv")) if r["event"] == "ENTRY"]
+
+    def close_paper_trade():
+        st = json.load(open(env / "state.json"))
+        st["open_dry_run_trades"] = []
+        json.dump(st, open(env / "state.json", "w"))
+
+    ex.upto = 100                       # inside the uptrend: a fresh 55-day high
+    bot.run_once()
+    assert len(entries()) == 1
+    close_paper_trade()
+    bot.run_once()                      # same candle, same breakout -> no re-entry
+    assert len(entries()) == 1
+    ex.upto = 101                       # next daily close makes a new high -> new breakout
+    bot.run_once()
+    assert len(entries()) == 2

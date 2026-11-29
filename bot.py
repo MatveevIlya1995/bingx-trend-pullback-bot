@@ -122,7 +122,7 @@ def _momentum_allows(symbol, direction, scores, cfg):
     return False, f"momentum rank {rank}/{len(ordered)} outside the {'top' if direction == 'bullish' else 'bottom'} {k}"
 
 
-def _find_candidate(client, cfg, symbol, df_cache, daily_cache, scores):
+def _find_candidate(client, cfg, symbol, df_cache, daily_cache, scores, risk=None):
     daily = daily_cache.get(symbol)
     if daily is None and cfg.trend_filter:
         try:
@@ -168,6 +168,10 @@ def _find_candidate(client, cfg, symbol, df_cache, daily_cache, scores):
     )
     if entry is None:
         print(f"[bot] {symbol}: breakout fired but ATR could not be computed. Skipping.")
+        return None
+    if risk is not None and risk.breakout_already_traded(symbol, trend, entry["entry_candle_ts"]):
+        print(f"[bot] {symbol}: this {trend} breakout ({entry['entry_candle_ts']}) was already traded -- "
+              "waiting for a new one.")
         return None
 
     trigger_desc = (
@@ -239,6 +243,7 @@ def _try_open_candidate(client, risk, cfg, candidate, equity):
         tracked.update({"tps": tps, "structure_from_ts": nxt.replace(tzinfo=None).isoformat(),
                         "bos_count": 0, "ref_swing": None, "last_structure_ts": None})
 
+    risk.remember_breakout_trade(symbol, candidate["direction"], entry["entry_candle_ts"])
     if cfg.dry_run:
         risk.log_trade(risk_row)
         risk.track_dry_run_trade(tracked)
@@ -324,7 +329,7 @@ def run_once():
         if symbol in occupied:
             print(f"[bot] {symbol}: already have an open position, skipping.")
             continue
-        c = _find_candidate(client, cfg, symbol, df_cache, daily_cache, scores)
+        c = _find_candidate(client, cfg, symbol, df_cache, daily_cache, scores, risk)
         if c:
             candidates.append(c)
 

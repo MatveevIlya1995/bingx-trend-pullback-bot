@@ -68,6 +68,7 @@ class RiskManager:
         data.setdefault("open_dry_run_trades", [])
         data.setdefault("dry_run_signaled", {})
         data.setdefault("traded_zones", {})
+        data.setdefault("traded_breakouts", {})
         data.setdefault("last_seen_equity", None)
         return data
 
@@ -190,6 +191,33 @@ class RiskManager:
             if seen > cutoff:
                 pruned[key] = seen_iso
         self.state["traded_zones"] = pruned
+
+    # --- one trade per breakout: the same daily breakout candle must not
+    # be traded again after its trade closes (on 2026-11-28 XMR was
+    # re-entered a minute after an exit, on the identical signal). A
+    # later daily close beyond the channel is a new breakout and still
+    # counts. ---
+    @staticmethod
+    def _breakout_key(symbol: str, direction: str, candle_ts: str) -> str:
+        return f"{symbol}|{direction}|{candle_ts}"
+
+    def breakout_already_traded(self, symbol: str, direction: str, candle_ts: str) -> bool:
+        return self._breakout_key(symbol, direction, candle_ts) in self.state.get("traded_breakouts", {})
+
+    def remember_breakout_trade(self, symbol: str, direction: str, candle_ts: str):
+        cutoff = datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(days=DRY_RUN_SIGNAL_MEMORY_DAYS)
+        kept = {}
+        for key, seen_iso in self.state.get("traded_breakouts", {}).items():
+            try:
+                if datetime.datetime.fromisoformat(seen_iso) > cutoff:
+                    kept[key] = seen_iso
+            except (TypeError, ValueError):
+                continue
+        kept[self._breakout_key(symbol, direction, candle_ts)] = (
+            datetime.datetime.now(datetime.timezone.utc).isoformat()
+        )
+        self.state["traded_breakouts"] = kept
+        self._save_state()
 
     # --- occupied symbols (LIVE + DRY_RUN), used so paper trading obeys
     # the same "one position per symbol" / max_concurrent_positions rules
