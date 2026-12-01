@@ -117,3 +117,21 @@ Or use the included `.github/workflows/bot.yml` (runs every 15 minutes via GitHu
 - The margin-utilization cap is a heuristic based on each open trade's entry price, not a live mark-to-market margin read from the exchange.
 - Nothing here is financial advice, and this is not a financial advisor -- this is software that automates a rule set you should understand and agree with before it trades your money.
 - Keep `.env` out of version control and off any machine you don't control; anyone with the API key/secret can trade on your account (not withdraw, since that permission is off).
+
+## Safety rails and go-live check (added 2026-12-01)
+
+- **Alerts** -- problems go to one open GitHub issue labelled `bot-alert` ("Bot alert"); GitHub
+  emails/pushes every new comment. Reported: failed or crashed runs, rejected TP/stop orders,
+  BingX positions the bot isn't tracking, an unexplained equity jump, a balance that can't be
+  read, a LIVE trade that lost more than 1.3x its planned risk, the kill switch tripping, and
+  (hourly `watchdog.yml`) no bot run for over an hour. The same message repeats at most every
+  12 h. Close the issue when dealt with.
+- **Kill switch** (LIVE only, `guards.py`) -- no new entries once equity is `MAX_DRAWDOWN_PCT`
+  (default 35) below its peak; open trades are still managed. To resume -- or after a deposit /
+  withdrawal -- set the repo Variable `KILL_SWITCH_RESET` to any new value (e.g. the date).
+- **Go-live check** (`golive.yml`, Saturdays 19:00 Israel time or by hand) -- `golive_check.py`
+  compares the plan-B paper trades with the backtest (enough trades, average R, win rate,
+  drawdown, no trade worse than its stop) and checks run reliability and open alerts; the
+  verdict is posted as an issue.
+- **Going live** -- repo Variable `DRY_RUN` = `false`. `RISK_PCT_PER_TRADE` is now a repo
+  Variable too (default 2).

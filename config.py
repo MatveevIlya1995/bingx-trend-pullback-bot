@@ -99,6 +99,12 @@ class Config:
     # stop would otherwise put 5R at a zero / negative price for a short).
     tp_max_move_pct: float = field(default_factory=lambda: float(_env("TP_MAX_MOVE_PCT", "50")))
 
+    # --- kill switch (guards.py, LIVE only) ---
+    # No new entries once equity is this % below its peak; open trades are
+    # still managed. Set KILL_SWITCH_RESET to a new value to clear a halt.
+    max_drawdown_pct: float = field(default_factory=lambda: float(_env("MAX_DRAWDOWN_PCT", "35")))
+    kill_switch_reset: str = field(default_factory=lambda: _env("KILL_SWITCH_RESET", ""))
+
     # --- ATR stops (strategy.build_trend_entry) ---
     atr_period: int = field(default_factory=lambda: int(_env("ATR_PERIOD", "20")))
     # Initial stop distance from entry, in ATRs of the entry timeframe.

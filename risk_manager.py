@@ -34,6 +34,8 @@ import os
 import uuid
 import datetime
 
+from guards import alert
+
 TRADE_JOURNAL_FIELDS = [
     "event", "trade_id", "timestamp_utc", "mode", "symbol", "side",
     "position_side", "qty", "price", "stop_loss", "take_profit",
@@ -426,6 +428,7 @@ class RiskManager:
                 moved_any = True
             except Exception as e:
                 print(f"[risk] {symbol}: could not move trailing stop, leaving it where it was: {e}")
+                alert("stop", f"{symbol}: could not move the trailing stop on BingX ({e}); it stays where it was.")
                 trade["stop_loss"] = old_stop
         if moved_any:
             self._save_state()
@@ -577,6 +580,7 @@ class RiskManager:
                     print(f"[risk] {symbol}: under-water 1h BOS -- closed the position at market.")
                 except Exception as e:
                     print(f"[risk] {symbol}: could not close on the under-water BOS ({e}); stop left as it was.")
+                    alert("order", f"{symbol}: could not close at market on the under-water BOS ({e}); stop left as it was.")
                     trade["stop_loss"] = old_stop
                     trade["under_water_exit"] = False
                 continue
@@ -589,6 +593,7 @@ class RiskManager:
                     )
                 except Exception as e:
                     print(f"[risk] {symbol}: could not move the structure stop, leaving it: {e}")
+                    alert("stop", f"{symbol}: could not move the structure stop on BingX ({e}); it stays where it was.")
                     trade["stop_loss"] = old_stop
         if changed:
             self._save_state()

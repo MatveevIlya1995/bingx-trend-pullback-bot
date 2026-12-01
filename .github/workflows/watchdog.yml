@@ -1,0 +1,24 @@
+name: Bot watchdog
+
+# Hourly check that the bot is still being run (cron-job.org triggers it
+# every 15 min). If the last run is over an hour old, posts to the
+# "Bot alert" issue. GitHub's own schedule can lag; that only delays the alert.
+
+on:
+  schedule:
+    - cron: "37 * * * *"
+  workflow_dispatch: {}
+
+permissions:
+  actions: read
+  issues: write
+
+jobs:
+  watchdog:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the last bot run
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 notify.py watchdog

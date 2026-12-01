@@ -2,3 +2,6 @@
 __pycache__/
 *.pyc
 .DS_Store
+alerts_out.txt
+golive_report.md
+runs.json

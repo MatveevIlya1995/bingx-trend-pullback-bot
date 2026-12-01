@@ -1,0 +1,43 @@
+name: Go-live check
+
+# Saturday 19:00 Israel time (17:00 UTC; GitHub's schedule may run a bit
+# late) and on demand: compares the paper trades with the backtest, checks
+# the bot's run history and open alerts, and posts the verdict as an issue.
+
+on:
+  schedule:
+    - cron: "0 17 * * 6"
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+  actions: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Bot run history, last 7 days
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          since=$(date -u -d '7 days ago' +%Y-%m-%dT%H:%M:%SZ)
+          gh api --paginate "repos/${{ github.repository }}/actions/workflows/bot.yml/runs?per_page=100&created=>=$since" \
+            --jq '.workflow_runs[]' | jq -s '{workflow_runs: .}' > runs.json
+          jq '.workflow_runs | length' runs.json
+      - name: Run the check
+        id: check
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 golive_check.py --runs runs.json --open-alerts "$(python3 notify.py count-alerts)"
+      - name: Post the report as an issue
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          cat golive_report.md >> "$GITHUB_STEP_SUMMARY"
+          python3 notify.py golive golive_report.md

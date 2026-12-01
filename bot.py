@@ -48,6 +48,9 @@ from strategy import (
 from risk_manager import RiskManager
 
 
+from guards import alert, kill_switch, execution_check  # noqa: E402
+
+
 def _fetch(client, cfg, symbol, timeframe, limit):
     raw = client.fetch_ohlcv(symbol, timeframe=timeframe, limit=limit)
     return drop_incomplete_last_candle(ohlcv_to_df(raw), timeframe)
@@ -267,6 +270,8 @@ def _try_open_candidate(client, risk, cfg, candidate, equity):
                     print(f"[bot] {symbol}: {tp['label']} size rounds to zero -- no order, that part runs.")
             except Exception as e:
                 print(f"[bot] {symbol}: could not place {tp['label']} ({e}) -- that part runs on the stop.")
+                alert("order", f"{symbol}: BingX rejected the {tp['label']} order at {tp['price']:.6g} ({e}). "
+                               "That part of the position runs on the stop instead.")
         tracked["tps"] = placed
     risk.log_trade(risk_row)
     risk.track_open_trade(tracked)
@@ -286,16 +291,26 @@ def run_once():
     equity = client.fetch_balance_usdt()
     if equity <= 0:
         print("[bot] Could not read a positive USDT balance -- aborting this cycle.")
+        alert("balance", "Could not read a positive USDT balance from BingX -- cycle aborted (API key, permissions or BingX outage?).")
         return
     warning = risk.check_equity_jump(equity)
     if warning:
         print(f"[bot] WARNING: {warning}")
+        alert("equity_jump", warning)
 
     open_positions = client.fetch_open_positions()
     exchange_open_symbols = {p.get("symbol") for p in open_positions}
     closed = risk.reconcile_closed_trades(open_positions, client)
     if closed:
         print(f"[bot] Reconciled {len(closed)} closed trade(s), logged EXIT row(s).")
+    execution_check(risk.state, cfg.trades_csv_path)
+
+    # positions on BingX that the bot isn't tracking (manual trade, lost state)
+    tracked_live = {t.get("symbol") for t in risk.state.get("open_trades", [])}
+    untracked = sorted(s for s in exchange_open_symbols - tracked_live if s)
+    if untracked:
+        alert("mismatch", f"Open BingX position(s) the bot is not tracking: {', '.join(untracked)}. "
+                          "The bot will not manage their stops or targets -- close them or check data/state.json.")
 
     live_sizes = {}
     for p in open_positions:
@@ -308,6 +323,11 @@ def run_once():
     df_cache, daily_cache = {}, {}
     for symbol in sorted(risk.occupied_symbols()):
         df_cache[symbol] = _manage_open_trades(client, risk, cfg, symbol, live_sizes)
+
+    halted = kill_switch(risk.state, equity, cfg)
+    risk._save_state()
+    if halted:
+        return
 
     if risk.circuit_breaker_tripped(equity):
         print("[bot] Daily loss circuit breaker is tripped. No new entries today.")
@@ -349,4 +369,5 @@ if __name__ == "__main__":
     except Exception:
         print("[bot] Unhandled exception:", file=sys.stderr)
         traceback.print_exc()
+        alert("crash", "Bot cycle crashed: " + traceback.format_exc().strip().splitlines()[-1])
         sys.exit(1)
