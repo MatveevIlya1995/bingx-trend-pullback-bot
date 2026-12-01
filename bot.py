@@ -224,7 +224,7 @@ def _try_open_candidate(client, risk, cfg, candidate, equity):
     }
     structure = cfg.exit_plan == "structure"
     tps = structure_targets(entry["entry"], entry["stop_loss"], qty, cfg.tp1_r, cfg.tp2_r,
-                            cfg.tp1_fraction, cfg.tp2_fraction) if structure else []
+                            cfg.tp1_fraction, cfg.tp2_fraction, cfg.tp_max_move_pct) if structure else []
     if structure:
         risk_row["take_profit"] = round(tps[0]["price"], 6)
         nxt = (datetime.datetime.now(datetime.timezone.utc).replace(minute=0, second=0, microsecond=0)

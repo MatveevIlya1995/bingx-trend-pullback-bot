@@ -95,6 +95,9 @@ class Config:
     tp2_r: float = field(default_factory=lambda: float(_env("TP2_R", "5")))
     tp1_fraction: float = field(default_factory=lambda: float(_env("TP1_FRACTION", str(1 / 3))))
     tp2_fraction: float = field(default_factory=lambda: float(_env("TP2_FRACTION", str(1 / 3))))
+    # Guard: no take-profit further than this % from the entry (a wide ATR
+    # stop would otherwise put 5R at a zero / negative price for a short).
+    tp_max_move_pct: float = field(default_factory=lambda: float(_env("TP_MAX_MOVE_PCT", "50")))
 
     # --- ATR stops (strategy.build_trend_entry) ---
     atr_period: int = field(default_factory=lambda: int(_env("ATR_PERIOD", "20")))

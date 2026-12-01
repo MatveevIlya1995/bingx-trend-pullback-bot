@@ -199,14 +199,26 @@ def build_trend_entry(
 #   opens beyond the target (same as the backtest).
 # --------------------------------------------------------------------------
 def structure_targets(entry: float, stop: float, qty: float, tp1_r: float = 3.0, tp2_r: float = 5.0,
-                      tp1_fraction: float = 1 / 3, tp2_fraction: float = 1 / 3) -> list:
-    """The two partial take-profits of a new trade: [{label, price, qty}]."""
+                      tp1_fraction: float = 1 / 3, tp2_fraction: float = 1 / 3,
+                      max_move_pct: float = 50.0) -> list:
+    """The two partial take-profits of a new trade: [{label, price, qty}].
+
+    Guard (2026-12-01): no target sits more than max_move_pct % from the
+    entry. A wide ATR stop (XMR, ZEC: 20-30%) otherwise puts 5R beyond
+    -100% for a short -- a zero or negative price the exchange rejects.
+    A capped target is labelled with the % it was capped at."""
     risk = abs(entry - stop)
     d = 1 if entry > stop else -1
-    return [
-        {"label": f"TP1 {tp1_r:g}R", "price": entry + d * tp1_r * risk, "qty": qty * tp1_fraction},
-        {"label": f"TP2 {tp2_r:g}R", "price": entry + d * tp2_r * risk, "qty": qty * tp2_fraction},
-    ]
+    cap = abs(max_move_pct) / 100 * entry if max_move_pct and max_move_pct > 0 else float("inf")
+    out = []
+    for name, r, frac in (("TP1", tp1_r, tp1_fraction), ("TP2", tp2_r, tp2_fraction)):
+        move = r * risk
+        label = f"{name} {r:g}R"
+        if move > cap:
+            move = cap
+            label = f"{name} {r:g}R capped {max_move_pct:g}%"
+        out.append({"label": label, "price": entry + d * move, "qty": qty * frac})
+    return out
 
 
 def _fractals(high, low, n):

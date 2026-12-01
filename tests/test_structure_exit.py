@@ -167,3 +167,14 @@ def test_live_under_water_bos_closes_at_market(env):
     ex = Ex()
     risk.manage_structure_trades("SOL/USDT:USDT", _h1([100, 94, 97, 92, 98.5, 96]), exchange_client=ex)
     assert len(ex.closed) == 1 and ex.stops == []
+
+
+def test_targets_capped_for_wide_stops():
+    # XMR 2026-12-01: entry 394.12, 2-ATR stop 478.42 (21% away) -> 5R would be -27
+    tps = structure_targets(394.12, 478.422804, 0.036332)
+    assert all(t["price"] > 0 for t in tps)
+    assert abs(tps[0]["price"] - 394.12 * 0.5) < 1e-6 and abs(tps[1]["price"] - 394.12 * 0.5) < 1e-6
+    assert tps[0]["label"] == "TP1 3R capped 50%" and tps[1]["label"] == "TP2 5R capped 50%"
+    # a normal stop is untouched; 0 turns the guard off
+    assert [round(t["price"], 9) for t in structure_targets(100, 105, 1.0)] == [85, 75]
+    assert round(structure_targets(100, 130, 1.0, max_move_pct=0)[1]["price"], 9) == -50
