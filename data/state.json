@@ -34,62 +34,21 @@
       "structure_from_ts": "2026-11-30T01:00:00",
       "bos_count": 3,
       "ref_swing": {
-        "ts": "2026-12-01T05:00:00",
-        "price": 0.28631,
+        "ts": "2026-12-01T17:00:00",
+        "price": 0.28851,
         "broken": false
       },
-      "last_structure_ts": "2026-12-01T18:00:00",
+      "last_structure_ts": "2026-12-01T19:00:00",
       "initial_qty": 266.504261,
       "initial_stop": 0.309713,
       "risk_per_unit": 0.011493000000000031,
       "best_price": 0.29822,
       "under_water_exit": "False"
-    },
-    {
-      "trade_id": "5d7df41a3fe5",
-      "entry_time_utc": "2026-12-01T00:01:08.517743+00:00",
-      "mode": "DRY_RUN",
-      "symbol": "XMR/USDT:USDT",
-      "side": "SELL",
-      "position_side": "SHORT",
-      "qty": 0.036332,
-      "entry_price": 394.12,
-      "stop_loss": 392.07,
-      "take_profit": null,
-      "trail_distance": 84.30280396741884,
-      "entry_candle_ts": "2026-11-30T00:00:00",
-      "exit_mode": "structure",
-      "trigger": "trend following bearish: 1d close 394.12 broke the 55-candle low | ATR20=42.1514, stop 2 ATR, exit B: TP1 3R (33%), TP2 5R (33%), stop to entry at the 1st 1h BOS then to the last swing, runner to the CHoCH",
-      "tps": [
-        {
-          "label": "TP1 3R",
-          "price": 141.2115880977434,
-          "qty": 0.012110558035466717
-        },
-        {
-          "label": "TP2 5R",
-          "price": -27.394019837094334,
-          "qty": 0.012110558035466717
-        }
-      ],
-      "structure_from_ts": "2026-12-01T01:00:00",
-      "bos_count": 2,
-      "ref_swing": {
-        "ts": "2026-12-01T15:00:00",
-        "price": 380.62,
-        "broken": false
-      },
-      "last_structure_ts": "2026-12-01T18:00:00",
-      "initial_qty": 0.036332,
-      "initial_stop": 478.422804,
-      "risk_per_unit": 84.30280399999998,
-      "best_price": 394.12,
-      "under_water_exit": "False"
     }
   ],
   "dry_run_signaled": {},
   "traded_zones": {},
-  "last_seen_equity": 153.1431,
+  "last_seen_equity": 152.6487,
   "traded_breakouts": {
     "TRX/USDT:USDT|bearish|2026-11-29T00:00:00": "2026-11-30T00:00:58.434008+00:00",
     "XMR/USDT:USDT|bearish|2026-11-30T00:00:00": "2026-12-01T00:01:08.517781+00:00"
