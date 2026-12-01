@@ -139,11 +139,13 @@ Exit plan research run 46720480489 (2021-01-01 to now, 1% risk, same entries):
 | Plan | Trades | Win rate | PF | Avg R | Per year | Max DD |
 |---|---|---|---|---|---|---|
 | A (channel trail) | 174 | 40.8% | 1.48 | +0.212 | +12.5% | 17.3% |
-| B 1h fix (what runs) | 361 | 32.7% | 1.20 | +0.042 | +5.0% | 14.9% |
+| B 1h fix (NOT what runs -- see correction) | 361 | 32.7% | 1.20 | +0.042 | +5.0% | 14.9% |
 | B cap 50% (the guard) | 361 | 32.7% | 1.21 | +0.043 | +5.1% | 14.9% |
 | B cap 20/35 | 361 | 33.0% | 1.21 | +0.044 | +5.3% | 13.8% |
 | B cap 15/25 | 361 | 33.5% | 1.21 | +0.042 | +5.2% | 13.7% |
 
 Result: caps change almost nothing -- B's 1h structure stop closes trades long before
 3R/5R. Kept the 50% guard (needed so a live TP order is never invalid); tighter caps
-not adopted. Note: in this run A out-earns B by more than before on return per drawdown.
+not adopted.
+Correction: the bot runs plain B 1h (keeps the under-water BOS exit, commit 0360f36), not
+"B 1h fix" -- this table compared caps on the wrong variant; re-run with caps on B 1h below.

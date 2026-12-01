@@ -13,6 +13,10 @@ on:
       since:
         description: "First day of history, YYYY-MM-DD"
         default: "2021-01-01"
+      small_only:
+        description: "Only the $157 account section"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -28,7 +32,7 @@ jobs:
           python-version: "3.11"
       - run: pip install -r requirements.txt
       - name: Run the research
-        run: python3 research_mm.py --since "${{ inputs.since || '2021-01-01' }}" --small-only
+        run: python3 research_mm.py --since "${{ inputs.since || '2021-01-01' }}" ${{ inputs.small_only && '--small-only' || '' }}
       - name: Post the report as run annotations
         if: always()
         run: |

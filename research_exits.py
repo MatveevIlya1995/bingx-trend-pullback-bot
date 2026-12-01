@@ -154,7 +154,7 @@ def run_trade(plan, side, entry_i, stop0, h1, S, daily_trail):
                     seg = sll[ref[0]:k + 1] if side > 0 else shh[ref[0]:k + 1]
                     origin = seg.min() if side > 0 else seg.max()
                     new = max(origin, entry) if side > 0 else min(origin, entry)
-                if (plan.endswith("fix") or plan in CAPS) and not ((sc[k] > new) if side > 0 else (sc[k] < new)):
+                if plan.endswith("fix") and not ((sc[k] > new) if side > 0 else (sc[k] < new)):
                     # "B 1h fix" (what the bot runs): a BOS while the trade is
                     # under water doesn't move the stop through the price
                     bos_count -= 1
@@ -194,7 +194,7 @@ def main():
     split = max(pd.Timestamp("2025-04-03"), start + (end - start) / 2) if start < pd.Timestamp("2025-04-03") else start + (end - start) / 2
 
     # candidate trades per plan
-    PLANS = ("A", "B 1h fix") + tuple(CAPS)
+    PLANS = ("A", "B 1h", "B 1h fix") + tuple(CAPS)
     cands = {p: [] for p in PLANS}
     for sym in d1:
         df = d1[sym]
@@ -232,8 +232,8 @@ def main():
              "C = TP1 3R (1/3), TP2 5R (1/3), stop moves ONLY at the targets: to the entry at TP1, to TP1's price at TP2; "
              "C = the last third waits at that stop; C 1h / C 4h = after TP2 the last third also trails to the last swing at every BOS (exit at the CHoCH). "
              "D = TP1 3R (50%), TP2 5R (50%), stop to the entry after TP1, no trailing. "
-             "B 1h fix = B 1h, but a BOS while the trade is under water does not move the stop (the bot's rule). "
-             "B cap X/Y = B 1h fix with TP1 no further than X% and TP2 no further than Y% from the entry.", "",
+             "B 1h fix = B 1h, but a BOS while the trade is under water does not move the stop (tested, not used: the bot runs B 1h). "
+             "B cap X/Y = B 1h (what the bot runs) with TP1 no further than X% and TP2 no further than Y% from the entry.", "",
              "| plan | period | trades | win rate | PF | avg R | reached 3R | reached 5R | avg days held | return | CAGR | max DD |",
              "|---|---|---|---|---|---|---|---|---|---|---|---|"]
     for plan in PLANS:
