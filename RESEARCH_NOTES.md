@@ -149,3 +149,23 @@ Result: caps change almost nothing -- B's 1h structure stop closes trades long b
 not adopted.
 Correction: the bot runs plain B 1h (keeps the under-water BOS exit, commit 0360f36), not
 "B 1h fix" -- this table compared caps on the wrong variant; re-run with caps on B 1h below.
+
+### Re-run 2026-12-01 (exit run 46722343480, money-management run 46722329069)
+
+Exit research, whole period, 1% risk: A +12.4%/yr, 17.3% DD | **B 1h +9.3%/yr, 9.9% DD** |
+B cap 50% +9.5%, 9.9% | B cap 20/35 +9.6%, 9.4% | B cap 15/25 +9.6%, 9.0% | B 1h fix +5.0%, 14.9%.
+Caps on the real B are a small plus, within noise; the 50% guard stays, no tighter cap.
+
+Money management, 2024-04-28 to 2026-12-01, $1000 / $157 accounts:
+
+| Scenario | Per year | Max DD | Per year / DD | 1st / 2nd half | Worst year |
+|---|---|---|---|---|---|
+| A 2% | +23.1% | 35.8% | 0.64 | +13.0% / +34.2% | -3.8% |
+| **B 2% (bot now)** | +20.6% | 22.9% | **0.90** | +22.4% / +18.3% | +2.7% |
+| B 1.5% | +15.7% | 17.6% | 0.89 | +16.8% / +14.1% | +2.2% |
+| A 2%, $157 | +16.2% | 35.2% | 0.46 | -3.1% / +39.3% | -10.5% |
+| **B 2%, $157** | +21.9% | 22.2% | **0.99** | +25.9% / +17.4% | +2.4% |
+
+Caps, drawdown brake, pyramiding and non-crypto symbols all worse again. Decision on
+2026-11-10 still holds: B at 2%. A has done better over the last ~year (2nd half), B is
+steadier with no losing year.
