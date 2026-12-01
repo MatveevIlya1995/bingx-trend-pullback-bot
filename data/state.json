@@ -93,5 +93,6 @@
   "traded_breakouts": {
     "TRX/USDT:USDT|bearish|2026-11-29T00:00:00": "2026-11-30T00:00:58.434008+00:00",
     "XMR/USDT:USDT|bearish|2026-11-30T00:00:00": "2026-12-01T00:01:08.517781+00:00"
-  }
+  },
+  "exec_checked": []
 }
