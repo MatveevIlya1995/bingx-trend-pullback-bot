@@ -33,8 +33,12 @@
       ],
       "structure_from_ts": "2026-12-02T06:00:00",
       "bos_count": 0,
-      "ref_swing": null,
-      "last_structure_ts": "2026-12-02T18:00:00",
+      "ref_swing": {
+        "ts": "2026-12-02T17:00:00",
+        "price": 0.29091,
+        "broken": false
+      },
+      "last_structure_ts": "2026-12-02T19:00:00",
       "initial_qty": 64.401948,
       "initial_stop": 0.300011,
       "risk_per_unit": 0.011701000000000017,
