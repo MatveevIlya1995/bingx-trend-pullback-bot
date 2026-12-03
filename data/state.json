@@ -3,49 +3,7 @@
   "day_start_equity": 150.7159,
   "realized_pnl_today": 0.0,
   "open_trades": [],
-  "open_dry_run_trades": [
-    {
-      "trade_id": "3ae9911c8738",
-      "entry_time_utc": "2026-12-02T05:01:03.862147+00:00",
-      "mode": "DRY_RUN",
-      "symbol": "TRX/USDT:USDT",
-      "side": "SELL",
-      "position_side": "SHORT",
-      "qty": 64.401948,
-      "entry_price": 0.28831,
-      "stop_loss": 0.28831,
-      "take_profit": null,
-      "trail_distance": 0.011701191059343858,
-      "entry_candle_ts": "2026-12-01T00:00:00",
-      "exit_mode": "structure",
-      "trigger": "trend following bearish: 1d close 0.28831 broke the 55-candle low | ATR20=0.0058506, stop 2 ATR, exit B: TP1 3R (33%), TP2 5R (33%), stop to entry at the 1st 1h BOS then to the last swing, runner to the CHoCH",
-      "tps": [
-        {
-          "label": "TP1 3R",
-          "price": 0.2532064268219684,
-          "qty": 21.467316052931125
-        },
-        {
-          "label": "TP2 5R",
-          "price": 0.2298040447032807,
-          "qty": 21.467316052931125
-        }
-      ],
-      "structure_from_ts": "2026-12-02T06:00:00",
-      "bos_count": 1,
-      "ref_swing": {
-        "ts": "2026-12-02T17:00:00",
-        "price": 0.29091,
-        "broken": true
-      },
-      "last_structure_ts": "2026-12-03T02:00:00",
-      "initial_qty": 64.401948,
-      "initial_stop": 0.300011,
-      "risk_per_unit": 0.011701000000000017,
-      "best_price": 0.28831,
-      "under_water_exit": "True"
-    }
-  ],
+  "open_dry_run_trades": [],
   "dry_run_signaled": {},
   "traded_zones": {},
   "last_seen_equity": 150.7159,
