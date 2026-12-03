@@ -13,7 +13,7 @@
       "position_side": "SHORT",
       "qty": 64.401948,
       "entry_price": 0.28831,
-      "stop_loss": 0.300011,
+      "stop_loss": 0.28831,
       "take_profit": null,
       "trail_distance": 0.011701191059343858,
       "entry_candle_ts": "2026-12-01T00:00:00",
@@ -32,17 +32,18 @@
         }
       ],
       "structure_from_ts": "2026-12-02T06:00:00",
-      "bos_count": 0,
+      "bos_count": 1,
       "ref_swing": {
         "ts": "2026-12-02T17:00:00",
         "price": 0.29091,
-        "broken": false
+        "broken": true
       },
-      "last_structure_ts": "2026-12-03T01:00:00",
+      "last_structure_ts": "2026-12-03T02:00:00",
       "initial_qty": 64.401948,
       "initial_stop": 0.300011,
       "risk_per_unit": 0.011701000000000017,
-      "best_price": 0.28831
+      "best_price": 0.28831,
+      "under_water_exit": "True"
     }
   ],
   "dry_run_signaled": {},
