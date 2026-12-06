@@ -5,45 +5,40 @@
   "open_trades": [],
   "open_dry_run_trades": [
     {
-      "trade_id": "da76ed51fbc5",
-      "entry_time_utc": "2026-12-04T00:00:54.562910+00:00",
+      "trade_id": "c942ccbbf923",
+      "entry_time_utc": "2026-12-06T13:00:55.939192+00:00",
       "mode": "DRY_RUN",
       "symbol": "TRX/USDT:USDT",
       "side": "SELL",
       "position_side": "SHORT",
-      "qty": 61.228181,
-      "entry_price": 0.28274,
-      "stop_loss": 0.26025,
+      "qty": 51.398279,
+      "entry_price": 0.2549,
+      "stop_loss": 0.269562,
       "take_profit": null,
-      "trail_distance": 0.012307723206589974,
-      "entry_candle_ts": "2026-12-03T00:00:00",
+      "trail_distance": 0.014661570639591542,
+      "entry_candle_ts": "2026-12-05T00:00:00",
       "exit_mode": "structure",
-      "trigger": "trend following bearish: 1d close 0.28274 broke the 55-candle low | ATR20=0.00615386, stop 2 ATR, exit B: TP1 3R (33%), TP2 5R (33%), stop to entry at the 1st 1h BOS then to the last swing, runner to the CHoCH",
+      "trigger": "trend following bearish: 1d close 0.2549 broke the 55-candle low | ATR20=0.00733079, stop 2 ATR, exit B: TP1 3R (33%), TP2 5R (33%), stop to entry at the 1st 1h BOS then to the last swing, runner to the CHoCH",
       "tps": [
         {
           "label": "TP1 3R",
-          "price": 0.2458168303802301,
-          "qty": 20.40939355316096
+          "price": 0.21091528808122534,
+          "qty": 17.13275970504511
         },
         {
           "label": "TP2 5R",
-          "price": 0.2212013839670502,
-          "qty": 20.40939355316096
+          "price": 0.18159214680204222,
+          "qty": 17.13275970504511
         }
       ],
-      "structure_from_ts": "2026-12-04T01:00:00",
-      "bos_count": 3,
-      "ref_swing": {
-        "ts": "2026-12-05T23:00:00",
-        "price": 0.25426,
-        "broken": false
-      },
-      "last_structure_ts": "2026-12-06T11:00:00",
-      "initial_qty": 61.228181,
-      "initial_stop": 0.295048,
-      "risk_per_unit": 0.012307999999999986,
-      "best_price": 0.28274,
-      "under_water_exit": "False"
+      "structure_from_ts": "2026-12-06T14:00:00",
+      "bos_count": 0,
+      "ref_swing": null,
+      "last_structure_ts": null,
+      "initial_qty": 51.398279,
+      "initial_stop": 0.269562,
+      "risk_per_unit": 0.014662000000000008,
+      "best_price": 0.2549
     }
   ],
   "dry_run_signaled": {},
@@ -53,7 +48,8 @@
     "TRX/USDT:USDT|bearish|2026-11-29T00:00:00": "2026-11-30T00:00:58.434008+00:00",
     "XMR/USDT:USDT|bearish|2026-11-30T00:00:00": "2026-12-01T00:01:08.517781+00:00",
     "TRX/USDT:USDT|bearish|2026-12-01T00:00:00": "2026-12-02T05:01:03.862187+00:00",
-    "TRX/USDT:USDT|bearish|2026-12-03T00:00:00": "2026-12-04T00:00:54.562958+00:00"
+    "TRX/USDT:USDT|bearish|2026-12-03T00:00:00": "2026-12-04T00:00:54.562958+00:00",
+    "TRX/USDT:USDT|bearish|2026-12-05T00:00:00": "2026-12-06T13:00:55.939231+00:00"
   },
   "exec_checked": []
 }
