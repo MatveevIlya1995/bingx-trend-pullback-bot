@@ -39,6 +39,42 @@
       "initial_stop": 0.269562,
       "risk_per_unit": 0.014662000000000008,
       "best_price": 0.2549
+    },
+    {
+      "trade_id": "f4366ceecfdb",
+      "entry_time_utc": "2026-12-06T19:15:39.261334+00:00",
+      "mode": "DRY_RUN",
+      "symbol": "BCH/USDT:USDT",
+      "side": "SELL",
+      "position_side": "SHORT",
+      "qty": 0.094734,
+      "entry_price": 157.84,
+      "stop_loss": 189.658905,
+      "take_profit": null,
+      "trail_distance": 31.818905201840593,
+      "entry_candle_ts": "2026-12-05T00:00:00",
+      "exit_mode": "structure",
+      "trigger": "trend following bearish: 1d close 157.84 broke the 55-candle low | ATR20=15.9095, stop 2 ATR, exit B: TP1 3R (33%), TP2 5R (33%), stop to entry at the 1st 1h BOS then to the last swing, runner to the CHoCH",
+      "tps": [
+        {
+          "label": "TP1 3R capped 50%",
+          "price": 78.92,
+          "qty": 0.031577851604037754
+        },
+        {
+          "label": "TP2 5R capped 50%",
+          "price": 78.92,
+          "qty": 0.031577851604037754
+        }
+      ],
+      "structure_from_ts": "2026-12-06T20:00:00",
+      "bos_count": 0,
+      "ref_swing": null,
+      "last_structure_ts": null,
+      "initial_qty": 0.094734,
+      "initial_stop": 189.658905,
+      "risk_per_unit": 31.818905,
+      "best_price": 157.84
     }
   ],
   "dry_run_signaled": {},
@@ -49,7 +85,8 @@
     "XMR/USDT:USDT|bearish|2026-11-30T00:00:00": "2026-12-01T00:01:08.517781+00:00",
     "TRX/USDT:USDT|bearish|2026-12-01T00:00:00": "2026-12-02T05:01:03.862187+00:00",
     "TRX/USDT:USDT|bearish|2026-12-03T00:00:00": "2026-12-04T00:00:54.562958+00:00",
-    "TRX/USDT:USDT|bearish|2026-12-05T00:00:00": "2026-12-06T13:00:55.939231+00:00"
+    "TRX/USDT:USDT|bearish|2026-12-05T00:00:00": "2026-12-06T13:00:55.939231+00:00",
+    "BCH/USDT:USDT|bearish|2026-12-05T00:00:00": "2026-12-06T19:15:39.261383+00:00"
   },
   "exec_checked": []
 }
