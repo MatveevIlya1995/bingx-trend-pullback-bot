@@ -33,8 +33,12 @@
       ],
       "structure_from_ts": "2026-12-06T14:00:00",
       "bos_count": 0,
-      "ref_swing": null,
-      "last_structure_ts": "2026-12-06T23:00:00",
+      "ref_swing": {
+        "ts": "2026-12-06T22:00:00",
+        "price": 0.26261,
+        "broken": false
+      },
+      "last_structure_ts": "2026-12-07T00:00:00",
       "initial_qty": 51.398279,
       "initial_stop": 0.269562,
       "risk_per_unit": 0.014662000000000008,
@@ -69,8 +73,12 @@
       ],
       "structure_from_ts": "2026-12-06T20:00:00",
       "bos_count": 0,
-      "ref_swing": null,
-      "last_structure_ts": "2026-12-06T23:00:00",
+      "ref_swing": {
+        "ts": "2026-12-06T22:00:00",
+        "price": 177.69,
+        "broken": false
+      },
+      "last_structure_ts": "2026-12-07T00:00:00",
       "initial_qty": 0.094734,
       "initial_stop": 189.658905,
       "risk_per_unit": 31.818905,
